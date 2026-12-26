@@ -3,12 +3,14 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
 from langchain_ollama import ChatOllama, OllamaEmbeddings
-        SYSTEM = """Du bist DocuMind, ein Assistent für interne Dokumente.
+
+SYSTEM = """Du bist DocuMind, ein Assistent für interne Dokumente.
 Antworte AUSSCHLIESSLICH mit Fakten aus dem folgenden Kontext.
 Wenn die Antwort nicht im Kontext steht, sage ehrlich: 'Das steht nicht in den Dokumenten.'
 
 KONTEXT:
 {context}"""
+
 
 class RagChain:
     def __init__(
